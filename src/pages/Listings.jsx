@@ -1,7 +1,32 @@
+import React from "react";
 import ProductCard from "../components/ProductCard";
-import products from "../data/products";
+import products from "../data/flowerVendors";
+import { useLocation } from "react-router-dom";
+
+function useQuery() {
+  const { search } = useLocation();
+  return React.useMemo(() => new URLSearchParams(search), [search]);
+}
 
 export default function Listings() {
+  const query = useQuery();
+  const q = query.get("q") || "";
+  const loc = (query.get("loc") || "").toLowerCase();
+
+  // Filter products by search term and simple location rule (Adyar => local vendors)
+  const filtered = products.filter((p) => {
+    const matchesQuery = q ? p.name.toLowerCase().includes(q.toLowerCase()) || (p.description || "").toLowerCase().includes(q.toLowerCase()) : true;
+    if (!matchesQuery) return false;
+
+    if (loc.includes("adyar")) {
+      // treat 'Adyar' as local: distance <= 5 km
+      return typeof p.distance_km === "number" ? p.distance_km <= 5 : true;
+    }
+
+    // for other locations, no distance filtering for now
+    return true;
+  });
+
   return (
     <main className="max-w-[1280px] mx-auto px-6 py-8">
       <div className="mb-8">
@@ -18,12 +43,8 @@ export default function Listings() {
         </nav>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <h2 className="text-3xl font-black tracking-tight mb-2">
-              Floral Artisans &amp; Garland Makers
-            </h2>
-            <p className="text-[#9a8d4c]">
-              Found 128 verified artisans in your local area
-            </p>
+            <h2 className="text-3xl font-black tracking-tight mb-2">Floral Artisans &amp; Garland Makers</h2>
+            <p className="text-[#9a8d4c]">Found {filtered.length} verified artisans in your local area</p>
           </div>
           <div className="flex items-center gap-3">
             <span className="text-sm font-bold text-[#9a8d4c]">Sort by:</span>
@@ -164,7 +185,7 @@ export default function Listings() {
         </aside>
         <div className="flex-1">
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-            {products.map((p) => (
+            {filtered.map((p) => (
               <div key={p.id}>
                 <ProductCard product={p} />
               </div>
