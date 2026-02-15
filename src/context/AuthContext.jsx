@@ -7,10 +7,19 @@ export const AuthProvider = ({ children }) => {
     JSON.parse(localStorage.getItem("user")) || null
   );
 
-  const login = (email) => {
-    const data = { email };
+  const login = (payload) => {
+    // Accept either a string (email) or an object ({ email, phone, guest, ... })
+    let data = null;
+    if (typeof payload === "string") {
+      data = { email: payload };
+    } else if (payload && typeof payload === "object") {
+      data = payload;
+    }
+
     setUser(data);
-    localStorage.setItem("user", JSON.stringify(data));
+    if (data) {
+      localStorage.setItem("user", JSON.stringify(data));
+    }
   };
 
   const logout = () => {

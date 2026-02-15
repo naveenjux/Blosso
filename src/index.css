@@ -15,34 +15,52 @@ body {
 .material-symbols-outlined {
   font-variation-settings:
     "FILL" 0,
-    "wght" 400,
+    "wght" 300,
     "GRAD" 0,
     "opsz" 24;
 }
+.trust-card:hover .material-symbols-outlined {
+  font-variation-settings: "FILL" 1;
+}
+#mobile-menu-checkbox:checked ~ #mobile-sidebar {
+  transform: translateX(0);
+}
+#mobile-menu-checkbox:checked ~ #menu-overlay {
+  display: block;
+}
+.theme-card {
+  background: linear-gradient(to bottom, #ffffff, #fffdf5);
+}
 
 /* small helper utilities from the variant HTML (used as plain classes) */
-.size-8 { width: 2rem; height: 2rem; }
-.size-24 { width: 6rem; height: 6rem; }
-.line-clamp-1 { 
-  overflow: hidden; 
-  text-overflow: ellipsis; 
+.size-8 {
+  width: 2rem;
+  height: 2rem;
+}
+.size-24 {
+  width: 6rem;
+  height: 6rem;
+}
+.line-clamp-1 {
+  overflow: hidden;
+  text-overflow: ellipsis;
   /* white-space: nowrap;  */
 }
 
-.cart-count{
-    position: absolute;
-    width: 20px;
-    height: 20px;
-    padding: 0;
-    margin: -5px;
-    white-space: nowrap;
-    border-width: 0;
-    background: lightgray;
-    text-align: center;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: bold;
-    clip: auto;
+.cart-count {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  margin: -5px;
+  white-space: nowrap;
+  border-width: 0;
+  background: lightgray;
+  text-align: center;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: bold;
+  clip: auto;
 }
 
 /* code {
